@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+firebase-adminsdk*.json
+*.pem
+.venv/
+__pycache__/
+.DS_Store

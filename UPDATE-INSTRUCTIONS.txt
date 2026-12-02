@@ -1,0 +1,40 @@
+DATASTRAW SMART ROSTER MANAGEMENT - COMPLETE UPDATED PROJECT
+
+This archive contains the complete project based on the Brand Management project, with the Employee-to-Brand Assignment module integrated.
+
+INCLUDED MODULES
+- Company / Pod / Brand / Employee roster views
+- Employee Management
+- Brand & Process Management
+- Employee-to-Brand Assignment Management
+- Monthly roster generation and manual roster status updates
+
+RUN ON WINDOWS POWERSHELL
+1. Extract this folder.
+2. Open two PowerShell terminals in the extracted project folder.
+
+BACKEND (Terminal 1)
+cd backend
+npm install
+Copy-Item .env.example .env
+npm run dev
+
+FRONTEND (Terminal 2)
+cd frontend
+npm install
+Copy-Item .env.example .env
+npm start
+
+Open http://localhost:3000
+
+ASSIGNMENT MODULE
+- Choose Employee Assignments in the sidebar.
+- Create, edit, filter and remove employee/brand/process assignments.
+- The selected process must first be configured for the brand in Brand Management.
+- Employees and brands must be active to create assignments.
+
+DATA STORAGE NOTE
+The starter project uses in-memory demo data unless Firebase persistence is configured. In memory mode, changes reset when the backend process restarts. Do not treat this as persistent production storage.
+
+SAFETY
+Keep your existing project folder as a backup until you have tested this extracted copy.
