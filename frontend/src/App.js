@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-const API = process.env.REACT_APP_API_URL || "http://localhost:5000/api";
+const API = process.env.REACT_APP_API_URL || "https://datastraw-smart-roster-management-ca4a7.containers.snapdeploy.app/api";
 
 const shortDate = (date) =>
   new Date(`${date}T12:00:00`).toLocaleDateString("en-IN", {
