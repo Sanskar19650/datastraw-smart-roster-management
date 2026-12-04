@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-const API = process.env.REACT_APP_API_URL || "https://datastraw-smart-roster-management-phi.vercel.app";
+const API = process.env.REACT_APP_API_URL || "https://datastraw-smart-roster-management-phi.vercel.app/api";
 
 const shortDate = (date) =>
   new Date(`${date}T12:00:00`).toLocaleDateString("en-IN", {
