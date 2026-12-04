@@ -3,6 +3,7 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const { getSeedData } = require("./src/seed");
 const { generateRoster, validateRoster } = require("./src/scheduler");
 
@@ -750,6 +751,29 @@ app.post("/api/employee/leave", async (req, res) => {
   res.json({
     employee,
     roster: currentRoster
+  });
+});
+
+// Serve the React production build from the same Render service.
+// The frontend is built into ../frontend/build by the Render build command.
+const frontendBuildPath = path.join(__dirname, "../frontend/build");
+
+app.use(express.static(frontendBuildPath));
+
+// Keep unknown API requests as JSON 404s instead of returning React HTML.
+app.use("/api", (_req, res) => {
+  res.status(404).json({ error: "API route not found." });
+});
+
+// React single-page application fallback (must be after API routes).
+app.get("*", (_req, res) => {
+  res.sendFile(path.join(frontendBuildPath, "index.html"), (err) => {
+    if (err) {
+      console.error("Unable to serve frontend build:", err.message);
+      if (!res.headersSent) {
+        res.status(500).send("Frontend build not found. Check the Render build command.");
+      }
+    }
   });
 });
 
